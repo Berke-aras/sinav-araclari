@@ -53,9 +53,11 @@ p.lead{font-size:19px;color:var(--graphite);max-width:34em;margin-top:20px}
 .tahta{height:6px;background:rgba(255,255,255,.35);border-radius:2px;margin:0 18% 18px}
 .desks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 18px}
 .desk{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:rgba(255,255,255,.1);padding:3px;border-radius:3px}
-.seat{background:var(--sheet);color:var(--ink);border-radius:2px;padding:5px 6px 4px;font-size:12.5px;line-height:1.15;border-left:4px solid var(--c);transition:opacity .25s}
-.seat i{display:block;font-style:normal;color:var(--graphite);font-size:10.5px}
-.seat.fade{opacity:.15}
+.seat{background:var(--sheet);color:var(--ink);border-radius:2px;padding:6px 7px 5px;font-size:14px;line-height:1.15;border-left:4px solid var(--c);transition:opacity .25s,transform .15s;cursor:default}
+.desks.hl .seat{opacity:.25}.desks.hl .seat.on{opacity:1;transform:scale(1.04);box-shadow:0 0 0 2px var(--c)}
+.seat i{display:block;font-style:normal;color:var(--graphite);font-size:11.5px}
+.seat.fade{opacity:.15!important}
+.hint{font-size:13px;opacity:.75;margin-top:10px}
 .room-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;font-size:14px;flex-wrap:wrap}
 .room-foot button{font:inherit;font-weight:650;background:var(--board-ink);color:var(--board);border:0;border-radius:5px;padding:9px 14px;cursor:pointer}
 .room-foot button:hover{background:#fff}
@@ -65,12 +67,14 @@ p.lead{font-size:19px;color:var(--graphite);max-width:34em;margin-top:20px}
 /* sections */
 section{padding:88px 0;border-top:1px solid var(--rule)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.stick{position:sticky;top:32px}
 .facts{list-style:none;padding:0;margin-top:30px;border-top:1px solid var(--rule)}
 .facts li{padding:14px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:9.5em 1fr;gap:16px}
 .facts b{font-weight:650}
 .facts span{color:var(--graphite)}
 
-.outputs{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.out-h{font-size:20px;font-weight:700;font-variation-settings:"wdth" 80;margin-top:56px}
+.outputs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .outputs span{border:1px solid var(--rule);background:var(--sheet);border-radius:3px;padding:5px 10px;font-size:15px}
 
 /* download */
@@ -87,9 +91,12 @@ section{padding:88px 0;border-top:1px solid var(--rule)}
 .optik{background:var(--sheet);border:1px solid var(--rule);border-radius:4px;padding:22px;display:grid;grid-template-columns:auto 1fr;gap:26px;color:var(--red)}
 .optik .col{display:grid;gap:7px}
 .optik .row{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:650}
+.optik .row:before{content:"";width:12px;height:5px;background:#2b2e33;margin-right:4px}
 .optik .row em{font-style:normal;width:16px;text-align:right}
 .bub{width:19px;height:19px;border:1.5px solid var(--red);border-radius:50%;display:grid;place-items:center;font-size:9.5px;font-weight:600}
 .bub.on{background:#2b2e33;border-color:#2b2e33;color:transparent}
+.bub.on{transition:background .2s,border-color .2s}
+.wait .bub.on{background:transparent;border-color:var(--red);color:inherit}
 .optik h4{font-size:13px;font-weight:650;border-bottom:1.5px solid var(--red);padding-bottom:6px;margin-bottom:12px}
 .karne{color:var(--ink);font-size:15px;align-self:start}
 .karne table{width:100%;border-collapse:collapse;margin-top:4px}
@@ -102,7 +109,10 @@ section{padding:88px 0;border-top:1px solid var(--rule)}
 /* sss */
 .faq{max-width:46em}
 details{border-bottom:1px solid var(--rule)}
-summary{cursor:pointer;padding:18px 0;font-weight:650;font-size:18px}
+summary{cursor:pointer;padding:18px 0;font-weight:650;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-weight:400;color:var(--graphite);font-size:24px;line-height:1}
+details[open] summary:after{content:"−"}
 details p{color:var(--graphite);padding:0 0 20px;max-width:40em}
 
 footer{border-top:1px solid var(--rule);padding:30px 0 40px;font-size:14px;color:var(--graphite)}
@@ -116,6 +126,7 @@ footer nav{display:flex;gap:20px}
   .hero{padding-top:16px;padding-bottom:64px}
   section{padding:64px 0}
   .facts li{grid-template-columns:1fr;gap:2px}
+  .stick{position:static}
   .desks{gap:8px 10px}
   .seat{font-size:11px;padding:4px 4px 3px;border-left-width:3px}
   .seat i{font-size:9.5px}
@@ -147,8 +158,9 @@ footer nav{display:flex;gap:20px}
     <div class="room-head"><b>Salon 104</b><span>Matematik, 2. ortak sınav</span></div>
     <div class="tahta"></div>
     <div class="desks" id="desks"></div>
+    <p class="hint">Bir öğrencinin üzerine gelin, aynı şubedekilerin salona nasıl dağıldığını görün.</p>
     <div class="room-foot">
-      <span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12l5 5L20 7"/></svg><span id="okmsg">Yan yana aynı şube yok</span></span>
+      <span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12l5 5L20 7"/></svg><span>Yan yana ve arka arkaya aynı şube yok</span></span>
       <button type="button" id="shuffle">Yeniden dağıt</button>
     </div>
   </figure>
@@ -156,7 +168,7 @@ footer nav{display:flex;gap:20px}
 
 <section>
   <div class="w two">
-    <div>
+    <div class="stick">
       <h2>Liste yüklemekten tutanağa kadar.</h2>
       <p class="lead">Menüler sınav günündeki iş sırasıyla ilerler. Bir adımı atlarsanız Kelebek hangi bilginin eksik olduğunu gösterir.</p>
     </div>
@@ -169,7 +181,8 @@ footer nav{display:flex;gap:20px}
     </ul>
   </div>
   <div class="w">
-    <div class="outputs" aria-label="Hazır çıktılar">
+    <h3 class="out-h">Yazdırmaya hazır gelen kâğıtlar</h3>
+    <div class="outputs">
       <span>Kapı listesi</span><span>Oturma planı</span><span>Yoklama ve imza</span><span>Sınıf listeleri</span><span>Sınav kartı</span><span>Sıra etiketi</span><span>Zarf etiketi</span><span>Gözetmen çizelgesi</span><span>Görev yazısı</span><span>Tutanaklar</span><span>Sınava girmeyenler</span>
     </div>
 
@@ -203,7 +216,7 @@ footer nav{display:flex;gap:20px}
       </div>
     </div>
 
-    <figure class="optik" aria-label="Örnek optik form ve sonuç">
+    <figure class="optik stick" aria-label="Örnek optik form ve sonuç">
       <div>
         <h4>Türkçe</h4>
         <div class="col" id="form"></div>
@@ -263,12 +276,16 @@ function draw(){
   for(let r=0;r<ROWS;r++)for(let d=0;d<3;d++){
     h+='<div class="desk">';
     for(let s=0;s<2;s++){const i=r*COLS+d*2+s,[c,v]=CLS[g[i]];n++;
-      h+=`<div class="seat" style="--c:var(${v})">${NAMES[(i*7+g[i]*5)%NAMES.length]}<i>${c}</i></div>`}
+      h+=`<div class="seat" data-c="${c}" style="--c:var(${v})">${NAMES[(i*7+g[i]*5)%NAMES.length]}<i>${c}</i></div>`}
     h+='</div>';
   }
   desks.innerHTML=h;
 }
 draw();
+function hl(e){const t=e.target.closest('.seat');desks.classList.toggle('hl',!!t);
+  desks.querySelectorAll('.seat').forEach(s=>s.classList.toggle('on',!!t&&s.dataset.c===t.dataset.c))}
+desks.addEventListener('mouseover',hl);desks.addEventListener('mouseleave',()=>desks.classList.remove('hl'));
+desks.addEventListener('click',hl);
 document.getElementById('shuffle').onclick=()=>{
   const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
   if(reduce) return draw();
@@ -279,7 +296,13 @@ document.getElementById('shuffle').onclick=()=>{
 // Optik form
 const ans='BDACABEDCA';let f='';
 for(let q=0;q<10;q++){f+=`<div class="row"><em>${q+1}</em>`;for(const o of 'ABCDE')f+=`<span class="bub${o==ans[q]?' on':''}">${o}</span>`;f+='</div>'}
-document.getElementById('form').innerHTML=f;
+const form=document.getElementById('form');form.innerHTML=f;
+// Form görününce cevaplar sırayla dolar (tek hareketli an)
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver' in window){
+  const rows=[...form.children];rows.forEach(x=>x.classList.add('wait'));
+  new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();
+    rows.forEach((x,i)=>setTimeout(()=>x.classList.remove('wait'),300+i*140))},{threshold:.6}).observe(form);
+}
 
 // İndirme linkleri son GitHub sürümünden
 fetch('https://api.github.com/repos/Berke-aras/kelebek-sinav/releases/latest').then(r=>r.ok&&r.json()).then(d=>{
