@@ -176,7 +176,7 @@ footer nav{display:flex;gap:20px}
   <div>
     <div class="mark"><img src="kelebek.png" alt="">Kelebek</div>
     <h1>Ortak sınav yerleşimi on dakikada hazır.</h1>
-    <p class="lead">Kelebek, e-Okul'dan aldığınız öğrenci listesini salonlara dağıtır. Aynı şubeden iki öğrenci yan yana ya da arka arkaya oturmaz; kapı listeleri, oturma planları ve yoklama kâğıtları yazdırmaya hazır gelir.</p>
+    <p class="lead">Kelebek, e-Okul'dan aldığınız öğrenci listesini salonlara dağıtır. Aynı şubeden iki öğrenci yan yana, arka arkaya ya da çapraz oturmaz; kapı listeleri, oturma planları ve yoklama kâğıtları yazdırmaya hazır gelir.</p>
     <div class="btns">
       <a class="btn solid" href="https://berke-aras.github.io/kelebek-sinav/">Tarayıcıda aç</a>
       <a class="btn line" id="hero-dl" href="https://github.com/Berke-aras/kelebek-sinav/releases/download/v1.0.5/Kelebek-Kurulum-1.0.5.exe">Windows için indir<small class="v">v1.0.5</small></a>
@@ -189,7 +189,7 @@ footer nav{display:flex;gap:20px}
     <div class="desks" id="desks"></div>
     <p class="hint">Bir öğrencinin üzerine gelin, aynı şubedekilerin salona nasıl dağıldığını görün.</p>
     <div class="room-foot">
-      <span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12l5 5L20 7"/></svg><span>Yan yana ve arka arkaya aynı şube yok</span></span>
+      <span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12l5 5L20 7"/></svg><span>Yan yana, arka arkaya ve çaprazda aynı şube yok</span></span>
       <button type="button" id="shuffle">Yeniden dağıt</button>
     </div>
   </figure>
@@ -283,7 +283,7 @@ footer nav{display:flex;gap:20px}
 </div></footer>
 
 <script>
-// Kelebek demosu: 3 sütun x 6 sıra, sıra başına 2 kişi; komşu (yan ve arka) aynı şube olmasın
+// Kelebek demosu: 3 sütun x 6 sıra, sıra başına 2 kişi; çevresindeki 8 komşudan hiçbiri aynı şube olmasın
 const CLS=[['9-A','--c1'],['9-C','--c2'],['10-B','--c3'],['11-A','--c4'],['11-D','--c5'],['12-B','--c6']];
 const NAMES=['Elif','Yusuf','Zeynep','Mert','Ayşe','Emir','Defne','Ömer','Ecrin','Kerem','Nehir','Burak','Eylül','Arda','Asel','Çınar','Duru','Kaan'];
 const COLS=6,ROWS=6;
@@ -292,7 +292,9 @@ function plan(){
     const left=CLS.map(()=>COLS), g=[];let ok=true;
     for(let i=0;i<ROWS*COLS&&ok;i++){
       const r=Math.floor(i/COLS),c=i%COLS, bad=new Set();
-      if(c%2) bad.add(g[i-1]); if(r) bad.add(g[i-COLS]);
+      // yan (koridor dahil), arka ve iki çapraz komşu
+      if(c) bad.add(g[i-1]);
+      if(r){bad.add(g[i-COLS]); if(c) bad.add(g[i-COLS-1]); if(c<COLS-1) bad.add(g[i-COLS+1]);}
       const opts=left.map((n,k)=>n&&!bad.has(k)?k:-1).filter(k=>k>=0);
       if(!opts.length){ok=false;break}
       const k=opts[Math.floor(Math.random()*opts.length)]; left[k]--; g.push(k);
